@@ -57,7 +57,7 @@ The notification pass delivers each job through a `NotificationChannel` (`apps/a
 
 ## How versions share one database
 
-On the course's demo stack every delivered iteration stays online at its own address (`iter1`, `iter2`) next to the latest version (`app`). They all read and write the same D1 database, so an account made in the latest version can sign in to `iter2`, and the other way round. A frozen version can never be fixed later, so the rules below are what keep it working while the latest version moves on. Every other deployment runs only the latest version, but follows the same rules, which is also what makes rolling back the code safe.
+On the course's demo stack every delivered iteration stayed online at its own address (`iter1`, `iter2`) next to the latest version (`app`), until the stack was taken down after the course. They all read and write the same D1 database, so an account made in the latest version can sign in to `iter2`, and the other way round. A frozen version can never be fixed later, so the rules below are what keep it working while the latest version moves on. Every other deployment runs only the latest version, but follows the same rules, which is also what makes rolling back the code safe.
 
 ### Rules
 

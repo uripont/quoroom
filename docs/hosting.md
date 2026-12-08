@@ -10,7 +10,7 @@ A Quoroom deployment is always the same three things: **one Worker** that serves
 | Notification pass | Cron Trigger | Cron Trigger, as a Rivet Actor | A host `cron` calling `POST /api/tick` |
 | Command | `pnpm cloudflare:deploy` | `pnpm openorange deploy` | `pnpm workerd --mode pilot` |
 | Defined in | [`infra/cloudflare.run.ts`](../infra/cloudflare.run.ts) (Alchemy) | [`infra/openorange.ts`](../infra/openorange.ts) (writes a Wrangler configuration) | [`infra/workerd.sh`](../infra/workerd.sh) and [`apps/api/workerd/quoroom.capnp`](../apps/api/workerd/quoroom.capnp) |
-| Tested | The MSF pilot runs here; test environments run the rehearsal | `openorange dev` and a self-hosted Rivet Engine pass the full rehearsal; Rivet Cloud has not been tried from this repository | The browser tests (`packages/e2e`) and the rehearsal |
+| Tested | The MSF pilot ran here during the course; test environments run the rehearsal | `openorange dev` and a self-hosted Rivet Engine pass the full rehearsal; Rivet Cloud has not been tried from this repository | The browser tests (`packages/e2e`) and the rehearsal |
 
 Pick Cloudflare when a free, managed host is fine; OpenOrange when the data has to stay in a given cloud or region you choose; your own server for a small or offline installation. Running a deployment day to day (first account, theme, backups, failures) is in [`operating.md`](operating.md).
 
@@ -192,7 +192,7 @@ TICK_SECRET=$(cat ~/.quoroom-tick-secret) pnpm workerd --mode pilot
 
 ## The course's demo stack
 
-The course kept every delivered iteration online next to the latest one, on one shared database: [`infra/demo.run.ts`](../infra/demo.run.ts) deploys `app` (the latest Quoroom, with a Cron Trigger) and the frozen `iter1` and `iter2`, built from their git tags, with synthetic data. How the versions share the database is in [`architecture.md`](architecture.md). A deployment for real use does not need it.
+The course kept every delivered iteration online next to the latest one, on one shared database: [`infra/demo.run.ts`](../infra/demo.run.ts) deploys `app` (the latest Quoroom, with a Cron Trigger) and the frozen `iter1` and `iter2`, built from their git tags, with synthetic data. It was taken down after the course, together with the pilot, so no Quoroom deployment from this repository is online. How the versions share the database is in [`architecture.md`](architecture.md). A deployment for real use does not need it.
 
 ```sh
 pnpm snapshots:prepare            # extract the frozen iterations from their tags (needs the git tags)
