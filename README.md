@@ -1,4 +1,4 @@
-<a href="https://www.upf.edu/"><img src="docs/assets/upf-logo.png" height="60" alt="Universitat Pompeu Fabra"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.msf.org/"><img src="docs/assets/msf-logo.png" height="60" alt="Médecins Sans Frontières"></a>
+<a href="https://www.upf.edu/"><img src="docs/assets/upf-logo.png" height="60" alt="Universitat Pompeu Fabra"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.msf.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/msf-logo-dark.png"><img src="docs/assets/msf-logo.png" height="60" alt="Médecins Sans Frontières"></picture></a>
 
 ---
 
