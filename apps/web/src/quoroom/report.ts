@@ -3219,7 +3219,7 @@ const outcomeBanner = (
     },
   )
 
-// NOTE: The review rounds of the report (D11, D18): the open round with its
+// NOTE: The review rounds of the report: the open round with its
 // deadline and countdown, every revision with its status, and the way to
 // publish the next one. The countdown is read from a clock the screen ticks.
 const reviewPanel = (

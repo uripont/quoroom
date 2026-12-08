@@ -87,7 +87,7 @@ export const dataOf = (
   people,
 })
 
-// NOTE: the hash an author confirms (D14): the hash of the stored redacted
+// NOTE: the hash an author confirms: the hash of the stored redacted
 // hashes of the sections of a draft, joined in order.
 // NOTE: the people list is part of what is confirmed: the redacted text
 // depends on it, so a change to the list after the preview is a different
@@ -185,7 +185,7 @@ const statesAllowing = (types: ReadonlyArray<string>): ReadonlyArray<ReportState
     ),
   )
 
-// NOTE: The rule on a draft while the report is `concluding` (D18): only the
+// NOTE: The rule on a draft while the report is `concluding`: only the
 // conclusion may differ from the revision being closed, and, when the draft is
 // to be published as the closing revision, the conclusion must be written. The
 // rows are those of the draft or working copy in question. It never writes.
@@ -262,8 +262,8 @@ export type PublishPlan = Readonly<{
 
 // NOTE: Everything publishing needs, in one place so that "share and publish"
 // and "publish" do the same checks: the closing flag matches the state, the
-// deadline is in the future and a known zone, the participants (D23), the
-// redaction confirmation for a `redacted` role (D14), the flow event, the
+// deadline is in the future and a known zone, the participants, the
+// redaction confirmation for a `redacted` role, the flow event, the
 // notification jobs. Nothing is written here.
 export const planPublish = (
   db: Store,
@@ -402,7 +402,7 @@ export const planPublish = (
         jobs,
         publishedBy: publisherId,
         // NOTE: the batch itself refuses to publish to a `redacted` role
-        // unless the redaction of this exact draft is confirmed (D14).
+        // unless the redaction of this exact draft is confirmed.
         ...(roleViews.includes('redacted')
           ? { requiresConfirmation: true }
           : {}),

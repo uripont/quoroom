@@ -102,7 +102,7 @@ const draftOfVersion = (
 
 // NOTE: The conclusion is part of the file when the report is concluding or
 // archived (a revision closing the report); otherwise the description's own
-// default holds: only if the conclusion has content (D23).
+// default holds: only if the conclusion has content.
 export const isConcluding = (state: string): boolean =>
   state === 'concluding' || state === 'archived'
 
@@ -312,7 +312,7 @@ export const dataUriOf = (blob: Blob): Promise<string> =>
   })
 
 // NOTE: The images a description names, as data URIs, read through the
-// version they belong to (D5). An image that cannot be read is left out and
+// version they belong to. An image that cannot be read is left out and
 // the PDF prints a note in its place.
 // NOTE: A cache of what was read, kept by "Download all" across the versions
 // it renders (the logo and the images that did not change are read once).

@@ -213,7 +213,7 @@ describe('imports', () => {
   })
 })
 
-// NOTE: Cron Triggers (D12, D22). The demo's `app` and each Quoroom
+// NOTE: Cron Triggers. The demo's `app` and each Quoroom
 // deployment have one, so a frozen version never runs the pass and no message
 // is sent twice. The Free plan allows 5 on the account.
 describe('Cron Triggers and logs', () => {
@@ -250,7 +250,7 @@ describe('Cron Triggers and logs', () => {
     expect(JSON.stringify(wranglerConfig())).not.toContain('TICK_SECRET')
   })
 
-  // NOTE: D7: a deployment's logs keep what the code writes (errors included)
+  // NOTE: a deployment's logs keep what the code writes (errors included)
   // and never the request URL, headers or body. Only a test stage may turn
   // invocation logs on, for the CPU measurements.
   test('Workers Logs with no invocation logs or traces; only a test stage can turn them on', () => {

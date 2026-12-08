@@ -439,7 +439,7 @@ export const FinishShare = Command.define('FinishShare', {
   }) =>
     withQuoroom(client =>
       Effect.gen(function* () {
-        // NOTE: The confirmation of the preview (D14): the hash of what was
+        // NOTE: The confirmation of the preview: the hash of what was
         // staged and of the people list it was made with. The server checks it
         // against what it holds and writes it with the draft.
         const redactionHash = yield* Effect.promise(() =>
@@ -1823,7 +1823,7 @@ const publishPanel = (h: HtmlBuilder<Message>, model: Model): Html =>
       }),
   })
 
-// NOTE: The preview before the share (D14): the author reads the text the
+// NOTE: The preview before the share: the author reads the text the
 // reviewers of a redacted role will get, every replacement highlighted, and
 // confirms exactly that. The browser compares what the server staged with what
 // it showed and sends the hash of it with `FinishShare`.

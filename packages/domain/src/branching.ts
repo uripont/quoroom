@@ -1,7 +1,7 @@
 import type { ReportContent, SectionContents } from './content'
 import { type Section, type Template } from './template'
 
-// NOTE: Branching (D23). A select item can have an end answer. When one of
+// NOTE: Branching. A select item can have an end answer. When one of
 // them has that answer chosen, the report ends early:
 //
 // - every *required* section after the section that holds the select, in

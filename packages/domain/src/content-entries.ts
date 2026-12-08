@@ -1,6 +1,6 @@
 import { Result } from 'effect'
 
-// NOTE: Editing a list of repeated entries (D23): the entries of a repeatable
+// NOTE: Editing a list of repeated entries: the entries of a repeatable
 // subsection, or of a repeated item. Pure functions over any list of entries
 // that have an `id` and an optional author `title`. Limits are the template's
 // `min` and `max`.

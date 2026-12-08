@@ -1,6 +1,6 @@
 import { Schema } from 'effect'
 
-// NOTE: A template version is pure data (D23). Changes to this file are
+// NOTE: A template version is pure data. Changes to this file are
 // additive only: new optional fields or new variants behind a new
 // `schemaVersion`, never a rename or a new type for an existing field, so
 // stored template versions keep decoding.
@@ -19,7 +19,7 @@ export const TemplateId = Schema.String.check(
 )
 export type TemplateId = typeof TemplateId.Type
 
-// NOTE: The short name goes into PDF file names (D10), so it is kept plain.
+// NOTE: The short name goes into PDF file names, so it is kept plain.
 const ShortName = Schema.String.check(
   Schema.isPattern(/^[a-z][a-z0-9-]{0,23}$/),
 )

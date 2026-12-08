@@ -8,8 +8,7 @@ import {
   richTextBlocks,
 } from './richtext'
 
-// NOTE: One coordinate scheme for comment anchors in rich text (D14). The
-// editor's selection and the read-only view's
+// NOTE: One coordinate scheme for comment anchors in rich text. The editor's
 // selection both report anchors in it, so the same words give the same
 // `{ from, to, quoted }`.
 //
@@ -21,8 +20,8 @@ import {
 // - offsets are UTF-16 code unit offsets into that string (JavaScript
 //   string indices), `from` inclusive, `to` exclusive.
 //
-// Captions are included because they are text a redacted reader sees and D14
-// redacts. What is NOT in the anchor text: the image's `alt`, the "safe to
+// Captions are included: they are text a redacted reader sees and redacts.
+// What is NOT in the anchor text: the image's `alt`, the "safe to
 // share" label, "Image withheld" placeholders, bullets, numbers and any other
 // label the views draw. The read-only view marks each text block with
 // `data-rt-start` carrying the block's starting offset (`textBlockStarts`) so
@@ -197,10 +196,10 @@ export const offsetsOfProseMirrorRange = (
   return { from, to, quoted: text.slice(from, to) }
 }
 
-// ---- Anchors on redacted text (D14) ---------------------------------------------
+// ---- Anchors on redacted text ---------------------------------------------
 
 // NOTE: A reviewer's comment is written on the REDACTED text of one revision
-// and its anchor is a position in that text (D14), never carried to a later
+// and its anchor is a position in that text, never carried to a later
 // revision. So the document given here must be that revision's redacted
 // document. The replacement label of an alias changes the length of the text
 // compared with the original, but the anchor was made on the redacted text, so

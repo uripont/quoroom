@@ -337,7 +337,7 @@ export const activityHandlers: Pick<
             }
           : each,
       )
-      // NOTE: the removed reviewer is told (D6), and when the removal decides
+      // NOTE: the removed reviewer is told, and when the removal decides
       // the round the outcome jobs go in the same batch.
       const jobs = yield* jobsFor(db, yield* QuoroomConfig, {
         template: loaded.template,
@@ -469,7 +469,7 @@ export const activityHandlers: Pick<
       }
     }),
 
-  // NOTE: generic by design (D17): the kind, the report's ID and revision (for
+  // NOTE: generic by design: the kind, the report's ID and revision (for
   // the link), the deadline in its own time zone. No case reference, no case
   // title, no report name, for any role: a row holds nothing a redacted reader
   // could not already see, and nothing is read from the report. One query.

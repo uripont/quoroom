@@ -6,7 +6,7 @@ import {
 import { type NumberingLevel, type Section, type Template } from './template'
 
 // NOTE: Numbering as a pure function from a template and its content to the
-// numbers shown (D23). It looks at the content only to know how many entries
+// numbers shown. It looks at the content only to know how many entries
 // each repeatable subsection has. It never looks at a section's status, so
 // marking a section *not applicable*, or ending the report early, leaves every
 // number unchanged.

@@ -37,7 +37,7 @@ import {
 // and its registered reviewers) and one for those with no unit, each with a
 // toggle per capability that saves at once. A unit's reviewers are shown
 // greyed, with toggles only for what they already hold. A link is shown once,
-// to hand over (D13); it is not kept anywhere once dismissed.
+// to hand over; it is not kept anywhere once dismissed.
 
 export const UNIT_CODE_FORMAT = /^[A-Za-z0-9][A-Za-z0-9-]{0,15}$/
 const EMAIL_FORMAT = /^[^\s@]+@[^\s@]+$/

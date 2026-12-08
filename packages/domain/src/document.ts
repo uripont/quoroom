@@ -20,7 +20,7 @@ import type {
 import type { Item, Section, Template } from './template'
 import type { Theme } from './theme'
 
-// NOTE: The PDF document description (D4). A pure function from a
+// NOTE: The PDF document description. A pure function from a
 // template, content (the original, or the already redacted content of a
 // redacted role), the theme and the version's metadata to a renderer-neutral
 // description: parts with blocks. `packages/pdf` maps it to pdfmake; nothing here
@@ -37,7 +37,7 @@ import type { Theme } from './theme'
 //   number `numberSections` gives it, also when it is not applicable or ended
 //   (numbers never move). The content of such a section is not shown.
 // - The conclusion section is shown only if `includeConclusion` says so; by
-//   default if the content has anything in it (D23: hidden until concluding).
+//   default if the content has anything in it (hidden until concluding).
 // - The view is explicit: `original`, or `redacted` with the people list of
 //   the version (names and aliases). Content arrives redacted for a redacted
 //   view; as a second line of defence the description itself replaces every

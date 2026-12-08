@@ -8,7 +8,7 @@ import { markedParts } from '@quoroom/domain'
 import { type HighlightRange, splitByHighlights } from './highlight'
 
 // NOTE: A text with the strings in `marks` highlighted, for the redacted
-// preview (D14): every label that took the place of a name, and the placeholder
+// preview: every label that took the place of a name, and the placeholder
 // of a withheld image. The highlight is a background and an underline, not
 // colour alone, and carries a data attribute the tests and the browser check
 // read. With no marks the text is returned as it is.

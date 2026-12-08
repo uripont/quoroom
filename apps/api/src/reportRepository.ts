@@ -1124,7 +1124,7 @@ const ops: Impl = {
       flag(succeeded),
     )
   },
-  // NOTE: D13: a successful sign-in clears the per-email failures, so only the
+  // NOTE: a successful sign-in clears the per-email failures, so only the
   // failures after the last success of that email count.
   signInSummary: async (db, email, ip, since) => {
     const found = await row(

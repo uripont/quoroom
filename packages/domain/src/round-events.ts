@@ -1,7 +1,7 @@
 import type { ReviewDecision } from './approval'
 import type { DecidedBy, Round } from './report-flow'
 
-// NOTE: The facts of a report that carry a time (D12). The report flow
+// NOTE: The facts of a report that carry a time. The report flow
 // (report-flow.ts) holds the state and no clock, so
 // the times live in an event log that the server stores: when a draft was shared,
 // when a revision was published, when someone was told, opened, reminded,
@@ -9,7 +9,7 @@ import type { DecidedBy, Round } from './report-flow'
 // both read this one log. Times are milliseconds since the epoch.
 //
 // A review is one event with an `id` (the notification rules key on it) and
-// `hasComments` (whether it came with comments, D19).
+// `hasComments` (whether it came with comments).
 
 export type ReminderKind = 'reminder_first' | 'reminder_final'
 

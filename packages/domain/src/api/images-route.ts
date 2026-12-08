@@ -3,7 +3,7 @@ import { Schema } from 'effect'
 import { ApiId, Count } from './common'
 import { ImageMeta, ImageMime } from './reports'
 
-// NOTE: The `/api/images` route (D5). Image bytes never go through
+// NOTE: The `/api/images` route. Image bytes never go through
 // the RPC: they would be decoded and re-encoded by its Schemas. The route is
 // authenticated by the same session cookie and authorizes like the RPC does.
 // This file only describes its requests and responses.

@@ -19,7 +19,7 @@ import {
 } from './ui'
 
 // NOTE: The person's own account: for authors, whether to hear about each
-// single approval (D19, off by default).
+// single approval (off by default).
 
 // MODEL
 

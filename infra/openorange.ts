@@ -11,7 +11,7 @@
 //   pnpm openorange database [--cluster <name>]     migrate the database (or RIVET_ENDPOINT)
 //   pnpm openorange config                          only write the configuration
 //
-// --fast gives notification timings of minutes (D12), for trying reminders.
+// --fast gives notification timings of minutes, for trying reminders.
 // `deploy` passes its other flags (--org, --region, ...) to `orange deploy`.
 // `dev` and `database` apply the migrations, then import the built-in
 // templates and the first administrator from `pnpm grant-admin --env

@@ -71,13 +71,13 @@ export const NOTIFICATION_KINDS = [
   'review_received',
   'approval_received',
   'round_decided',
-  // NOTE: D6: told to a reviewer an author removed from the open round.
+  // NOTE: Told to a reviewer an author removed from the open round.
   'removed_from_round',
 ] as const
 
 export const NotificationKindSchema = Schema.Literals(NOTIFICATION_KINDS)
 
-// NOTE: Generic by design: no case title, no report text (D17).
+// NOTE: Generic by design: no case title, no report text.
 export const NotificationEntry = Schema.Struct({
   id: ApiId,
   kind: NotificationKindSchema,
@@ -95,7 +95,7 @@ export const NotificationPage = Schema.Struct({
   next: Schema.optionalKey(Count),
 })
 
-// ---- Downloads (D4) -----------------------------------------------------------------------------
+// ---- Downloads -----------------------------------------------------------------------------
 
 // NOTE: The versions an author may take out as PDF. The PDF is made in the
 // browser from the sections the other procedures return.

@@ -1,4 +1,4 @@
-// Grants the first account of an environment (D21). It never writes or
+// Grants the first account of an environment. It never writes or
 // prints a password: it appends idempotent SQL to .local/grants-<env>.sql,
 // which the environment's stack imports (importFiles) or the workerd build
 // embeds, and prints the one-time link (72 hours) once.

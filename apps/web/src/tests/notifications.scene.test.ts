@@ -10,7 +10,7 @@ import * as Notifications from '../quoroom/notifications'
 import { view } from '../view'
 
 // NOTE: The in-app notifications, with invented reports. The lines
-// are the generic words of D12 and D19, never a case title.
+// are the generic words, never a case title.
 
 type Entry = typeof NotificationEntry.Type
 

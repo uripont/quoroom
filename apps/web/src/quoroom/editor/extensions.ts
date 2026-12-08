@@ -21,7 +21,7 @@ import type { Node as ProseNode } from '@tiptap/pm/model'
 import { QuoroomImage } from '../images/figureImage'
 import { isAllowedLinkUrl } from './toolbar'
 
-// NOTE: The Tiptap configuration for Quoroom rich text (D3). It is exactly the
+// NOTE: The Tiptap configuration for Quoroom rich text. It is exactly the
 // strict schema of `packages/domain/src/richtext.ts`: the same nodes and marks,
 // headings 1 to 4, links to http, https, mailto and tel only, no hard break,
 // and the content limits of the schema (a list item or a table cell holds

@@ -4,7 +4,7 @@
 # .local/workerd-data-pilot (pilot). See docs/hosting.md.
 # Usage: pnpm workerd [--mode demo|pilot] [port]
 #
-# Both serve the same Quoroom code (D20); the mode chooses the imports and the
+# Both serve the same Quoroom code; the mode chooses the imports and the
 # data folder.
 # demo (default): the built-in templates, the accounts from `pnpm users:add`
 # and the first account written by `pnpm grant-admin --env workerd`.

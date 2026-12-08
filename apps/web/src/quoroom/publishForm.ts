@@ -18,7 +18,7 @@ import { fieldClassName, labelClassName } from '../style'
 import { checkboxField, selectField } from './ui'
 import { dateTextIn, zoneChoices, zonedTimeToEpoch } from './zoned'
 
-// NOTE: The terms of a publication (D6, D12, D23): a deadline as a date, a
+// NOTE: The terms of a publication: a deadline as a date, a
 // time and a time zone, and for every reviewing role of the template either
 // committees of the unit or individual people of its registry. The form is
 // shared by the publishing screen and the share screen ("share and publish"),

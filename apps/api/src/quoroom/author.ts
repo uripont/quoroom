@@ -575,7 +575,7 @@ export const authorHandlers: Pick<
         row === null ? EMPTY_SECTION : parseSection(row.content)
       // NOTE: the redaction of a section, made here, on the server, every
       // time a section is shared; what reviewers of a redacted role read is
-      // this stored text and nothing computed later (D14).
+      // this stored text and nothing computed later.
       const redacted = redactedSectionOf(
         loaded.template,
         peopleOf(copy.people),
@@ -690,7 +690,7 @@ export const authorHandlers: Pick<
       const newNumber = nextDraftNumber([loaded.record.latestDraft])
       // NOTE: the confirmation is the hash of the redacted content the author
       // saw, checked against what is staged now; the batch re-checks it and
-      // writes it together with the draft and the publish (D14).
+      // writes it together with the draft and the publish.
       const staged = yield* db.listStagedSections(shareId, reportKey, user.id)
       const joined = staged.map(section => section.redactedHash).join(',')
       const peopleHash = yield* Effect.promise(() => peopleHashOf(copy.people))
@@ -1056,7 +1056,7 @@ export const authorHandlers: Pick<
       })
       const header = yield* draftHeader(db, reportId, draft)
       if (header === undefined) return yield* Effect.fail(new NotFound())
-      // NOTE: the author confirms what they saw (D14): if the stored text
+      // NOTE: the author confirms what they saw: if the stored text
       // is not the one the hash names, nothing is confirmed.
       if (header.redactedHash !== redactedHash) {
         return yield* Effect.fail(new Conflict({ reason: 'changed_meanwhile' }))

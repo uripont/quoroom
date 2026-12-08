@@ -6,7 +6,7 @@ import { type ActivationLink, LINK_PATH } from '@quoroom/domain'
 import { fieldClassName, labelClassName } from '../style'
 import { formatMoment, panel, smallButton } from './ui'
 
-// NOTE: A one-time link, shown once to the person who issued it (D13). It is
+// NOTE: A one-time link, shown once to the person who issued it. It is
 // held in the Model as `Redacted`, so it never reaches a log or DevTools; the
 // token is in the fragment, so it is never part of a request URL.
 export const IssuedLink = Schema.Struct({

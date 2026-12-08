@@ -12,7 +12,7 @@ import {
 import { isRichTextEmpty } from './richtext'
 import { type Item, type Section, type Template } from './template'
 
-// NOTE: Section states (D23, section 5), derived from the content and the
+// NOTE: Section states, derived from the content and the
 // template, never stored:
 //
 // - `not_applicable`: the author marked it, with a reason (only sections that

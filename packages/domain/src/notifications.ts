@@ -9,7 +9,7 @@ import {
 } from './round-events'
 import { type Template } from './template'
 
-// NOTE: Notification rules (D12, D17, D19) as a pure function
+// NOTE: Notification rules as a pure function
 // `(state, now, config) -> jobs`. Time is the `now` argument; the timings are
 // configuration, so tests and test environments use minutes.
 //
@@ -27,7 +27,7 @@ import { type Template } from './template'
 //   earlier round and are in this one are told so.
 // Nothing of the above is scheduled for a superseded or decided round.
 //
-// Authors (the drafting role, D19):
+// Authors (the drafting role):
 // - a review that came with comments, or asked for changes: always told;
 // - an approval without comments: only the authors whose preference is on
 //   (off by default);
@@ -35,7 +35,7 @@ import { type Template } from './template'
 // These report something that happened, so they exist for every round, at the
 // time it happened.
 //
-// Deduplication (D12): the key is `(round, recipient, kind, deadline)`. The
+// Deduplication: the key is `(round, recipient, kind, deadline)`. The
 // deadline is part of the key for the kinds that are scheduled against it
 // (the reminders and the `deadline` job), so extending a deadline writes new
 // jobs and the old ones fail `isJobNeeded`. The other kinds do not depend on
@@ -116,7 +116,7 @@ export type NotificationJob = Readonly<{
 
 export type AuthorPreferences = Readonly<{
   accountId: string
-  // NOTE: D19: told of each single approval. Off by default.
+  // NOTE: Authors are told of each single approval. Off by default.
   notifyOnApproval: boolean
 }>
 

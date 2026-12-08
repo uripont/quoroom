@@ -42,7 +42,7 @@ export const API_ROUTES = ["/api/*"];
 export const NOTIFICATION_CRON = "* * * * *";
 
 /**
- * Notification timings in minutes (D12): the review request on publication,
+ * Notification timings in minutes: the review request on publication,
  * reminders 48 h and 4 h before the deadline. Test environments use minutes.
  */
 export const TIMINGS = {
@@ -56,7 +56,7 @@ export const timingVariables = (timings: (typeof TIMINGS)[keyof typeof TIMINGS])
   NOTIFY_FINAL_REMINDER_MINUTES: String(timings.finalReminder),
 });
 
-/** The first administrator of an environment, written by `pnpm grant-admin --env <environment>` (D21). */
+/** The first administrator of an environment, written by `pnpm grant-admin --env <environment>`. */
 export const grantsFile = (environment: string, local: string = LOCAL): string =>
   join(local, `grants-${environment}.sql`);
 

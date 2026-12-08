@@ -3,11 +3,11 @@ import { Result, Schema } from 'effect'
 import { issuesToProblems } from './richtext'
 import { Furniture, PAGE_TOKENS } from './template'
 
-// NOTE: The theme (D24): one per deployment, set by a holder of the `theme` capability. The
+// NOTE: The theme: one per deployment, set by a holder of the `theme` capability. The
 // organisation's name, a logo (a reference to an uploaded image), four colours,
-// a font for headings and one for text from the bundled set (D16), and the
+// a font for headings and one for text from the bundled set, and the
 // default text of the PDF header and footer. A template's own furniture
-// overrides the theme's per field (D23).
+// overrides the theme's per field.
 //
 // The shipped default is neutral: no organisation's name, logo or colours.
 //
@@ -18,8 +18,7 @@ import { Furniture, PAGE_TOKENS } from './template'
 
 export const THEME_SCHEMA_VERSION = 1
 
-// NOTE: The fonts bundled with the app (D16), covering Latin, Greek and
-// Cyrillic.
+// NOTE: The fonts bundled with the app, covering Latin, Greek and Cyrillic.
 export const BUNDLED_FONTS = [
   'Hanken Grotesk',
   'Inter',

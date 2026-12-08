@@ -28,10 +28,10 @@ import { SectionRef } from './reports'
 // - A comment of a `full` reviewer shared with the committee reaches a
 //   `redacted` reader as a `SectionNoteCommentView`: its section and the
 //   quoted text redacted, never positions in a text the reader does not have
-//   (D14). Every other comment a reviewer reads is anchored in their own view.
+//   Every other comment a reviewer reads is anchored in their own view.
 // - Comment authors are named (display name of the account) only on the
 //   comments they shared with the committee, and on a reviewer's own. Reviewer
-//   and author names are not case content (D14 redacts the people list), but
+//   and author names are not case content (redaction covers the people list), but
 //   the server still runs the name through the revision's redaction for a
 //   `redacted` reader, so an account that shares a name with a person of the
 //   report is never shown as that person.
@@ -46,7 +46,7 @@ export const CommentVisibilityName = Schema.Literals(['authors', 'committee'])
 // NOTE: A comment is on a whole section, or on a selection inside one rich
 // text item: positions in the text of the view the author of the comment read
 // (redacted or original) and the quoted text itself. Anchors stay on the
-// revision they were made on (D14).
+// revision they were made on.
 export const CommentAnchor = Schema.Union([
   Schema.Struct({ kind: Schema.Literal('section'), sectionId: ApiId }),
   Schema.Struct({
@@ -114,8 +114,7 @@ export const RevisionOutline = Schema.Struct({
   revision: Revision,
   label: Schema.String,
   caseReference: Schema.String,
-  // NOTE: For a `redacted` role the title as redacted when the draft was
-  // shared (D14).
+  // NOTE: For a `redacted` role the title as redacted when shared.
   caseTitle: Schema.String,
   templateId: TemplateId,
   templateVersion: Revision,
@@ -230,7 +229,7 @@ export const AuthorReplyView = Schema.Struct({
   authorId: ApiId,
   authorName: DisplayName,
   body: Schema.String,
-  // NOTE: The version stored for redacted readers (D14).
+  // NOTE: The version stored for redacted readers.
   redactedBody: Schema.String,
   createdAt: EpochMs,
 })

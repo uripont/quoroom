@@ -3,7 +3,7 @@ import { Schema } from 'effect'
 import { EntryId } from './content'
 import { foldedKey, makeMatcher } from './redaction'
 
-// NOTE: The people of a report and their aliases (D14, section 5). The list is
+// NOTE: The people of a report and their aliases. The list is
 // edited in working copies like content and copied into every shared draft. A
 // person has a stable ID, the name as it appears in the report and the aliases
 // that replace it for redacted roles.

@@ -36,9 +36,9 @@ import { LoadState } from './unit'
 // case file, with paging; the unit's case files, which authors of a report on
 // one can retitle; and a new report from a published template version, which
 // starts at Draft 0, the empty template, and makes its creator its first
-// author. A case file is made together with its first report (D15): the
-// reference is named by the template (`caseReferenceLabel`). Co-authors are
-// added on the report itself.
+// author. A case file is made together with its first report: the reference
+// is named by the template (`caseReferenceLabel`). Co-authors are added on
+// the report itself.
 
 export const PAGE_SIZE = 10
 export const NEW_CASE_FILE = 'new'

@@ -398,7 +398,7 @@ const bytesOfBase64 = (base64: string): Uint8Array<ArrayBuffer> => {
   )
 }
 
-// NOTE: The logo is stored as base64 text in chunks (D5), each chunk the
+// NOTE: The logo is stored as base64 text in chunks, each chunk the
 // encoding of its own bytes, so the chunks are decoded one by one and joined
 // as bytes. It is readable by a signed-in account only; for anyone else the
 // request fails and the app shows no logo.

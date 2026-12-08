@@ -184,8 +184,7 @@ export type StoreCommitteeRecord = Readonly<{
 
 // NOTE: an entry of a unit's reviewer registry. The name is the unit's own
 // (what its authors typed): the account's name is the person's, and an author
-// of a unit does not change it (D13). Only an entry with no name of its own
-// shows the account's.
+// of a unit does not change it. Only an unnamed entry shows the account's.
 export type UnitReviewerRecord = Readonly<{
   unitId: string
   userId: string
@@ -547,7 +546,7 @@ export type ImageRecord = Readonly<{
   chunksReceived: number
   complete: boolean
   createdAt: number
-  // NOTE: true once any shared draft references it (D5).
+  // NOTE: true once any shared draft references it.
   referenced: boolean
 }>
 
@@ -603,12 +602,12 @@ export type PublishInput = Readonly<{
   deadlineAt: number
   deadlineZone: string
   participants: ReadonlyArray<ParticipantInput>
-  // NOTE: states the report may be in (from the D18 table, by the handler).
+  // NOTE: states the report may be in (from the flow table, by the handler).
   fromStates: ReadonlyArray<ReportState>
   toState: ReportState
   jobs: ReadonlyArray<NotificationJob>
   publishedBy: string
-  // NOTE: set when a participant has a `redacted` view (D14). The batch then
+  // NOTE: set when a participant has a `redacted` view. The batch then
   // refuses to publish unless a redaction confirmation exists for the draft
   // being published, so the check and the publish are one atomic step.
   requiresConfirmation?: boolean
@@ -647,7 +646,7 @@ export type FinishShareInput = Readonly<{
   peopleHash: string
   now: number
   audit: AuditInput
-  // NOTE: the author confirmed the redaction preview of this content (D14).
+  // NOTE: the author confirmed the redaction preview of this content.
   // `joinedHashes` is the redacted hashes of the staged sections in order,
   // joined with commas, exactly as the handler read them; the batch records
   // the confirmation for the new draft only while the staged content still
@@ -1439,7 +1438,7 @@ export interface ReportRepositoryApi {
   readonly appendAudit: (audit: AuditInput) => Eff<void>
   readonly listAudit: (filter: AuditFilter) => Eff<ReadonlyArray<AuditRecord>>
 
-  // -- images (ImageStore, D5): chunks of base64 text
+  // -- images (ImageStore): chunks of base64 text
   // NOTE: a chunk that is already stored with identical content is accepted
   // again with the same result (a retried upload); different content for the
   // same chunk is still `duplicate`.
@@ -1646,7 +1645,7 @@ const BASE64 = /^[A-Za-z0-9+/]*={0,2}$/
 
 // NOTE: a chunk is refused before any query when it cannot belong to its
 // image: wrong index, wrong length for its position (every chunk but the last
-// is exactly `IMAGE_CHUNK_BYTES`), or text that is not base64 (D3, D5).
+// is exactly `IMAGE_CHUNK_BYTES`), or text that is not base64.
 export const imageChunkProblem = (input: ImageChunkInput): string | null => {
   const expectedChunks = Math.ceil(input.size / IMAGE_CHUNK_BYTES)
   if (

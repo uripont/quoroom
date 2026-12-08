@@ -3,10 +3,10 @@ import { Schema } from 'effect'
 import { Theme } from '../theme'
 import { ImageMime } from './reports'
 
-// NOTE: `/api/config` (D24): public, no session, cached briefly. It tells
+// NOTE: `/api/config`: public, no session, cached briefly. It tells
 // the browser what the theme is, so the sign-in page already has the
 // organisation's name and colours. One web build serves every environment. The logo is only a reference: the image
-// route serves it to a signed-in account (D5). Nothing else of the theme is
+// route serves it to a signed-in account. Nothing else of the theme is
 // public (see `PublicTheme`).
 export const CONFIG_PATH = '/api/config'
 
@@ -19,7 +19,7 @@ export const ConfigLogo = Schema.Struct({
 })
 export type ConfigLogo = typeof ConfigLogo.Type
 
-// NOTE: Only what the signed-out app needs to look right (D24): the
+// NOTE: Only what the signed-out app needs to look right: the
 // organisation's name, the colours and the fonts. The PDF header and footer
 // text are not public: a signed-in account reads the whole theme with
 // `GetTheme`. The logo is named in `AppConfig.logo`, so its ID is public too.

@@ -32,8 +32,8 @@ import {
 } from './testkit'
 
 // NOTE: The notification pass, with an injected clock and the real RPC
-// stack (invented people only). What it must produce for a scripted scenario
-// (D12, D19), that nothing is sent twice (two passes at once, a pass that stops
+// stack (invented people only). What it must produce for a scripted scenario:
+// that nothing is sent twice (two passes at once, a pass that stops
 // halfway), nothing after a round is decided or a newer revision exists, retries
 // with back-off, and that a pass stays inside the 50 queries of Workers Free.
 
@@ -111,7 +111,7 @@ const inboxKinds = async (w: World, who: PersonName) =>
     .map(item => item.kind)
     .sort()
 
-describe.each([intake, intakeOnSqlite])('the scripted scenario of D12 and D19, $name', scenario => {
+describe.each([intake, intakeOnSqlite])('the scripted scenario, $name', scenario => {
   test('the request at publication, the two reminders for those who have not decided, the outcome at the deadline', async () => {
     const w = await make(scenario)
     const channel = makeRecordingChannel()
@@ -143,7 +143,7 @@ describe.each([intake, intakeOnSqlite])('the scripted scenario of D12 and D19, $
       'reminder_first:dan',
     ])
 
-    // Carol approves; the author is not told (D19: off by default).
+    // Carol approves; the author is not told (off by default).
     await w.call('carol', c => c.SendReview({ commentIds: [], reportId, revision: 1, decision: 'approve' }))
 
     // 4 hours before: the final reminder, to Dan only.
@@ -600,7 +600,7 @@ describe('the pass inside the limits of Workers Free', () => {
   })
 })
 
-describe('the inbox never carries the case (D14, D17)', () => {
+describe('the inbox never carries the case', () => {
   test('no row or response has a case reference or title for any role, with a removed redacted reviewer and more than 100 rounds', async () => {
     const w = await make(intakeOnSqlite)
     const channel = makeRecordingChannel()

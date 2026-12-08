@@ -4,12 +4,12 @@ import {
   type PublicTheme,
 } from '@quoroom/domain'
 
-// NOTE: The look of the deployment (D24). `/api/config` gives the theme, and
+// NOTE: The look of the deployment. `/api/config` gives the theme, and
 // the app applies it as CSS custom properties on its root element. The `brand-`
 // colours in the views are the theme's: `brand-primary` is the primary colour,
 // `brand-ink` the text colour, `brand-paper` the background, `brand-accent` the
 // accent. Errors keep their own fixed colour, so a theme can never make them
-// look like decoration. The fonts are the bundled set (D16).
+// look like decoration. The fonts are the bundled set.
 
 // STYLE
 

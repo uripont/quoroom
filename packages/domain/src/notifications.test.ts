@@ -97,7 +97,7 @@ const config = DEFAULT_NOTIFICATION_CONFIG
 const kinds = (jobs: ReadonlyArray<{ kind: string }>): ReadonlyArray<string> =>
   jobs.map(j => j.kind)
 
-describe('a removed reviewer is told (D6)', () => {
+describe('a removed reviewer is told', () => {
   test('one job for the removed reviewer only, kept needed by the recheck, and none for the others', () => {
     const base = published()
     const flow = must(base.template, base.flow, T0 + HOUR, {
@@ -125,7 +125,7 @@ describe('a removed reviewer is told (D6)', () => {
   })
 })
 
-describe('what is scheduled on publication (D12)', () => {
+describe('what is scheduled on publication', () => {
   test('a request for each reviewer, the two reminders, and the deadline job', () => {
     const jobs = notificationJobs(state(published()), T0, config)
     const scheduled = jobs.filter(j => SCHEDULED_KINDS.includes(j.kind))
@@ -609,7 +609,7 @@ describe('regression: reminders are never written late', () => {
   })
 })
 
-describe('what the authors are told (D19)', () => {
+describe('what the authors are told', () => {
   const withReview = (
     decision: 'approve' | 'request_changes' | 'comment',
     hasComments: boolean,
@@ -707,7 +707,7 @@ describe('what the authors are told (D19)', () => {
   })
 })
 
-describe('deduplication (D12)', () => {
+describe('deduplication', () => {
   test('running the rules twice yields no new jobs', () => {
     const parts = published()
     const first = notificationJobs(state(parts), T0, config)

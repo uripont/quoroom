@@ -262,7 +262,7 @@ export const DraftHeader = Schema.Struct({
   sharedBy: Schema.optionalKey(AccountRef),
   sharedAt: EpochMs,
   // NOTE: Hash of the stored redacted content and of the draft's people list.
-  // The author confirms it (D14).
+  // The author confirms it.
   redactedHash: Schema.String,
   redactionConfirmed: Schema.Boolean,
 })
@@ -357,7 +357,7 @@ export const ImageMeta = Schema.Struct({
   hash: Schema.String,
   uploadedBy: ApiId,
   uploadedAt: EpochMs,
-  // NOTE: True once any shared draft has referenced it (D5): it can then
+  // NOTE: True once any shared draft has referenced it: it can then
   // never be deleted.
   referenced: Schema.Boolean,
   // NOTE: Whether the figures of the author's working copy are marked safe.
@@ -394,7 +394,7 @@ export const SelectionSchema = Schema.Struct({
   sources: Schema.Array(PersonSourceSchema).check(Schema.isMaxLength(200)),
 })
 
-// NOTE: What publishing needs (D6, D12, D23). `closing` is required while the
+// NOTE: What publishing needs. `closing` is required while the
 // report is `concluding` and refused otherwise.
 export const PublishTerms = Schema.Struct({
   deadline: Deadline,

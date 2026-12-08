@@ -16,7 +16,7 @@ import { readOnlySection } from './contentView'
 import { topLevelSections } from './draftText'
 import { markedChildren } from './marked'
 
-// NOTE: The original and the redacted view of a working copy (D14),
+// NOTE: The original and the redacted view of a working copy,
 // computed here in the browser with the same domain functions the server uses
 // when a section is shared (`redactedSectionOf`, `redactorFor`), so what the
 // author reads is the text that will be stored for the redacted roles. Every

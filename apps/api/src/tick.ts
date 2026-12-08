@@ -27,7 +27,7 @@ import type { SqlStore } from './sql'
 // (see the state machine in `quoroom/notify.ts`).
 
 export type TickEnv = {
-  // NOTE: Timings in minutes, set by the stack (D12). Unset or invalid means
+  // NOTE: Timings in minutes, set by the stack. Unset or invalid means
   // the production value of `DEFAULT_NOTIFICATION_CONFIG`.
   readonly NOTIFY_REQUEST_DELAY_MINUTES?: string
   readonly NOTIFY_FIRST_REMINDER_MINUTES?: string

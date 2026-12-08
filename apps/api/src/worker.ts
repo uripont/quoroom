@@ -17,7 +17,7 @@ import {
 export type Env = TickEnv & {
   readonly ASSETS: Fetcher
   readonly DB: D1Database
-  // NOTE: the `NOTIFY_*_MINUTES` timings (D12) and `TICK_SECRET` are in `TickEnv`.
+  // NOTE: the `NOTIFY_*_MINUTES` timings and `TICK_SECRET` are in `TickEnv`.
   // Both the handlers that write the jobs and the pass that sends them read the
   // timings, so a test environment's minutes apply to both.
 }

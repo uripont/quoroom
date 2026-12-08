@@ -7,7 +7,7 @@
 //   pnpm test-env:up   test_<name> [--fast] [--invocation-logs]   throwaway copy
 //   pnpm test-env:down test_<name>
 //
-// --fast gives the test environment notification timings of minutes (D12).
+// --fast gives the test environment notification timings of minutes.
 // --invocation-logs turns on the Workers invocation logs of the test Worker,
 // which record the CPU time of each request (the switch is `observabilityFor`
 // in infra/cloudflare.run.ts); other stages never have them.

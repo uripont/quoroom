@@ -58,13 +58,13 @@ const p = (
 
 export const PROCEDURES = {
   // -- public
-  SignIn: p('session', 'public', [], 'Throttled before hashing (D13).'),
+  SignIn: p('session', 'public', [], 'Throttled before hashing.'),
   InspectLink: p('session', 'public'),
   ConsumeLink: p('session', 'public'),
   // -- session and accounts
   GetMe: p('session', 'signed_in'),
   SignOut: p('session', 'signed_in'),
-  SetNotificationPreferences: p('session', 'signed_in', [], 'D19. Authors only matter.'),
+  SetNotificationPreferences: p('session', 'signed_in', [], 'Notification settings. Authors only matter.'),
   ListAccounts: p('accounts', 'people', ['manage_grants']),
   IssueReset: p('accounts', 'people', ['issue_reset']),
   GrantCapability: p('accounts', 'people', ['manage_grants']),

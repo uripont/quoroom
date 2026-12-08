@@ -31,7 +31,7 @@ export const GrantView = Schema.Struct({
 })
 
 export const ProfileView = Schema.Struct({
-  // NOTE: D19. Off by default.
+  // NOTE: Approval notifications are off by default.
   notifyOnApproval: Schema.Boolean,
 })
 
@@ -44,7 +44,7 @@ export const MeView = Schema.Struct({
 })
 export type MeView = typeof MeView.Type
 
-// ---- Links (D13) --------------------------------------------------------------
+// ---- Links --------------------------------------------------------------
 
 // NOTE: Where the two Quoroom RPC groups are served.
 export const QUOROOM_RPC_PATH = '/api/q/rpc'
@@ -66,7 +66,7 @@ export const ActivationLink = Schema.Struct({
 export type ActivationLink = typeof ActivationLink.Type
 
 // NOTE: One shape for a new account and for an email that already has one
-// (D13). `account` is the ID and the name the caller typed, never what is
+// `account` is the ID and the name the caller typed, never what is
 // stored for an existing account: no name or email of an account the
 // caller did not create is ever returned. A new account comes with the
 // activation `link` to hand over; an existing one only gets the role, grant or
@@ -107,7 +107,7 @@ export const AccountRow = Schema.Struct({
   name: DisplayName,
   active: Schema.Boolean,
   // NOTE: When the password was last set, so an author cannot quietly act as
-  // a reviewer (D13). Absent until activation.
+  // a reviewer. Absent until activation.
   passwordSetAt: Schema.optionalKey(EpochMs),
   grants: Schema.Array(GrantView),
   // NOTE: The units whose reviewer registry holds the account.
@@ -146,8 +146,7 @@ export const UnitMember = Schema.Struct({
 
 // NOTE: An entry of a unit's reviewer registry: what the unit holds about a
 // person (the name its authors typed). It is never the person's own account
-// data: the account's name and whether the person has set a password are not
-// part of it (D13).
+// data: the account's name and whether a password is set are not part of it.
 export const Reviewer = Schema.Struct({
   accountId: ApiId,
   unit: ApiId,
@@ -161,7 +160,7 @@ export type Reviewer = typeof Reviewer.Type
 // carries what is stored for an account that already existed (name, whether
 // it is active); the caller reads what is visible in their unit with
 // `ListReviewers`. Same shape for a new and an existing account; the
-// activation `link` only for a new one (D13).
+// activation `link` only for a new one.
 export const ReviewerAdded = Schema.Struct({
   accountId: ApiId,
   unit: ApiId,

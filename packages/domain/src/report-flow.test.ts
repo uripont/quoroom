@@ -43,7 +43,7 @@ import {
 } from './testing/reports'
 import { PANEL_TEMPLATE } from './testing/templates'
 
-// ---- An independent copy of D18 ---------------------------------------------
+// ---- An independent copy of the table ---------------------------------
 
 const D18_ALLOWED: Readonly<Record<ReportState, ReadonlyArray<EventKind>>> = {
   drafting: ['share_draft', 'publish_revision'],
@@ -164,8 +164,8 @@ const eventsOfEveryKind = (_flow: ReportFlow): ReadonlyArray<FlowEvent> => [
 
 // ---- The table --------------------------------------------------------------
 
-describe('D18 table', () => {
-  test('the code lists exactly the events D18 allows in each state', () => {
+describe('report flow table', () => {
+  test('the code lists exactly the events the table allows in each state', () => {
     for (const state of REPORT_STATES) {
       expect([...ALLOWED_EVENTS[state]].sort()).toEqual(
         [...D18_ALLOWED[state]].sort(),
@@ -173,13 +173,13 @@ describe('D18 table', () => {
     }
   })
 
-  test('the transition rows are exactly the D18 changes of state', () => {
+  test('the transition rows are exactly the changes of state in the table', () => {
     const rows = TRANSITIONS.map(t => `${t.from}>${t.to}`)
     for (const row of rows) {
       const [from, to] = row.split('>') as [ReportState, ReportState]
       expect(pairAllowed(from, to)).toBe(true)
     }
-    // Each D18 change except the composed one has a row.
+    // Each change in the table except the composed one has a row.
     for (const [from, to] of D18_PAIRS.filter(
       ([a, b]) => !(a === 'in_review' && b === 'archived'),
     )) {
@@ -948,7 +948,7 @@ const scripts = flowTemplateArbitrary.chain(template =>
 )
 
 describe('generated event sequences', () => {
-  test('property: every event outside the D18 table fails, every other fails for its own reason', () => {
+  test('property: every event outside the table fails, every other fails for its own reason', () => {
     fc.assert(
       fc.property(scripts, ([template, script]) => {
         const { steps } = runScript(template, script)
@@ -967,7 +967,7 @@ describe('generated event sequences', () => {
     )
   })
 
-  test('property: every change of state is one D18 allows', () => {
+  test('property: every change of state is one the table allows', () => {
     fc.assert(
       fc.property(scripts, ([template, script]) => {
         for (const step of runScript(template, script).steps) {

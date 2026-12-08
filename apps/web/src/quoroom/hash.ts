@@ -1,5 +1,5 @@
 // NOTE: SHA-256 as lower-case hex, the same text the server makes
-// (`sha256Hex`, apps/api), for the redaction confirmation (D14): the browser
+// (`sha256Hex`, apps/api), for the redaction confirmation: the browser
 // hashes the redacted text it showed and compares it with the hash the server
 // stored, then confirms with the hash of the staged hashes and the people list.
 const toHex = (bytes: ArrayBuffer): string =>

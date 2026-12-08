@@ -15,7 +15,7 @@ import { actionButton } from './entryViews'
 import { latestRevisionOf } from './rounds'
 
 // NOTE: What a decided round means for the authors, and what they can do next
-// (D18). Pure text first, so each case is tested without a screen:
+// Pure text first, so each case is tested without a screen:
 //
 // - `decided` by its rule: a template without a conclusion archives at once
 //   (so the report shows as archived); one with a conclusion offers "Start the

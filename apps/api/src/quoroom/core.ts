@@ -63,7 +63,7 @@ export class QuoroomConfig extends Context.Service<
   NotificationConfig
 >()('QuoroomConfig') {}
 
-// NOTE: where the address of a caller can be trusted from (D13, D20). On
+// NOTE: where the address of a caller can be trusted from. On
 // Cloudflare the platform sets `cf-connecting-ip`. Anywhere else that header is
 // whatever the caller sent, so it is never read: a deployment behind a proxy it
 // controls names that proxy's header (`header`), and one with nothing to trust
@@ -739,7 +739,7 @@ export const allowCapability = (
     )
   })
 
-// NOTE: 32 random bytes as hex: the token of a link (D13). Only its SHA-256
+// NOTE: 32 random bytes as hex: the token of a link. Only its SHA-256
 // is stored.
 export const randomToken = (): string =>
   Array.from(crypto.getRandomValues(new Uint8Array(32)), byte =>

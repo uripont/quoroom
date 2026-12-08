@@ -58,7 +58,7 @@ export const RoundStatusSchema = Schema.Literals([
   'decided',
 ])
 export const DecidedBySchema = Schema.Literals(['rule_met', 'deadline'])
-// NOTE: What a role sees of a revision (D23).
+// NOTE: What a role sees of a revision.
 export const RoleView = Schema.Literals(['full', 'redacted'])
 export const ContentViewSchema = Schema.Literals(['original', 'redacted'])
 
@@ -168,7 +168,7 @@ export class InvalidCredentials extends Schema.TaggedError<InvalidCredentials>()
   {},
 ) {}
 
-// NOTE: D13. The delay never exceeds 15 minutes.
+// NOTE: The throttling delay never exceeds 15 minutes.
 export class Throttled extends Schema.TaggedError<Throttled>()('Throttled', {
   retryAfterSeconds: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 900 })),
 }) {}

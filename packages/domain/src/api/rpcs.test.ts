@@ -440,7 +440,7 @@ describe('regression: refusals reach members as NotPermitted, everyone else as N
   })
 })
 
-describe('regression: inviting and adding never discloses an existing account (D13)', () => {
+describe('regression: inviting and adding never discloses an existing account', () => {
   const success = (name: string) =>
     QuoroomRpcs.requests.get(name)!.successSchema as Schema.Top
   const top = (name: string) => structsOf(success(name))[0]!

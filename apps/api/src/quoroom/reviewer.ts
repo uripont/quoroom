@@ -546,7 +546,7 @@ export const reviewerHandlers: Pick<
         const sameView = mine || writtenFull === (readerView === 'full')
         if (sameView) {
           // NOTE: a redacted reader's own words go through the redaction
-          // too, so no alias comes back to anyone however it got in (D14).
+          // too, so no alias comes back to anyone however it got in.
           const anchor = anchorOf(comment)
           if (readerView === 'redacted' && anchor.kind === 'text') {
             const located = quoteIn(
@@ -564,7 +564,7 @@ export const reviewerHandlers: Pick<
         } else {
           // NOTE: positions point into a text this reader does not have, so
           // the comment sits on the section, with its quoted text in the
-          // reader's own view (D14).
+          // reader's own view.
           // NOTE: for a redacted reader the quote of a `full` reviewer is
           // derived from the original text it was selected in, widened to
           // whole names, then redacted; one that cannot be located is left out.

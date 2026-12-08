@@ -21,7 +21,7 @@ const quoroom :Workerd.Worker = (
     (name = "DATABASE", durableObjectNamespace = "LocalDatabase"),
     # The notification pass. `POST /api/tick` needs `TICK_SECRET` (unset: the
     # route answers 404); a host cron calls it, because workerd fires no Cron Triggers.
-    # The timings, in minutes, are optional (D12).
+    # The timings, in minutes, are optional.
     (name = "TICK_SECRET", fromEnvironment = "TICK_SECRET"),
     (name = "NOTIFY_REQUEST_DELAY_MINUTES", fromEnvironment = "NOTIFY_REQUEST_DELAY_MINUTES"),
     (name = "NOTIFY_FIRST_REMINDER_MINUTES", fromEnvironment = "NOTIFY_FIRST_REMINDER_MINUTES"),

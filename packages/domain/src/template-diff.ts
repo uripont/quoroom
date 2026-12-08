@@ -1,7 +1,7 @@
 import type { TemplateChange } from './api/templates'
 import { type Template, templateNodes } from './template'
 
-// NOTE: What changed between two versions of a template (D23), for the audit
+// NOTE: What changed between two versions of a template, for the audit
 // event and the publish confirmation: sections and items added, removed or
 // changed (by ID, never by position), roles, and the settings that are not
 // structure. Pure: it only reads the two templates. A version with no

@@ -39,7 +39,7 @@ import {
 // NOTE: Session, accounts, capabilities, units, unit membership, the reviewer
 // registry and committees.
 //
-// D13. A person invited with an email that already has an account is never
+// A person invited with an email that already has an account is never
 // told so: the response has the same shape as for a new one, and carries no
 // link. The grant, link or membership is still made, and logged.
 
@@ -112,7 +112,7 @@ const rowFor = (db: Store, accountId: string) =>
 
 // NOTE: an entry of the unit's registry: the unit's own name for the person
 // (the account's name only if the unit has none), with the account's email and
-// active flag. Nothing else of the account (D13).
+// active flag. Nothing else of the account.
 const reviewerOf = (entry: UnitReviewerRecord) => ({
   accountId: entry.userId,
   unit: entry.unitId,
@@ -584,7 +584,7 @@ export const accountHandlers: Pick<
       return (yield* reviewersOf(db, unit)).map(reviewerOf)
     }),
 
-  // NOTE: D13. The answer is built from what the caller typed. A new email
+  // NOTE: The answer is built from what the caller typed. A new email
   // makes an account; an existing one is only linked into this unit's
   // registry, with the unit's own entry (the typed name), and nothing of the
   // account is read, changed or revealed.

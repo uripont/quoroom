@@ -1,4 +1,4 @@
-// NOTE: How an RPC handler sets the session cookie (D13): the token never
+// NOTE: How an RPC handler sets the session cookie: the token never
 // travels in a response body, so the Worker sets or clears the cookie itself.
 // `withSink` gives each request a private slot, named by an internal header
 // that the app writes (and any copy sent by the client is overwritten); the

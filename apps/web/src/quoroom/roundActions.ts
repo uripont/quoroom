@@ -8,8 +8,8 @@ import {
   voterProblems,
 } from '@quoroom/domain'
 
-// NOTE: What removing a reviewer from an open round does to its approval rule
-// (D6), worked out with the same domain functions the server uses, so the
+// NOTE: What removing a reviewer from an open round does to its approval rule,
+// worked out with the same domain functions the server uses, so the
 // author reads the consequence before confirming. Pure.
 
 export type RoleLine = Readonly<{
@@ -86,7 +86,7 @@ export const removalOf = (
   round: RoundView,
   accountId: string,
 ): Removal => {
-  // NOTE: D6: a reviewer with a standing decision stays in the round.
+  // NOTE: a reviewer with a standing decision stays in the round.
   const decided = round.participants.find(p => p.accountId === accountId)?.decision
   if (decided === 'approve' || decided === 'request_changes') {
     return {

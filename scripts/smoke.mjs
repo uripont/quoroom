@@ -32,7 +32,7 @@ const expect = (condition, message) => {
   }
 }
 
-// NOTE: Quoroom serves /api/config and has no triage routes (D20); the frozen
+// NOTE: Quoroom serves /api/config and has no triage routes; the frozen
 // iter2 has no /api/config and is checked through its triage API.
 const quoroom = await fetch(`${base}/api/config`)
   .then(response => response.ok)

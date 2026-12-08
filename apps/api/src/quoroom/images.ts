@@ -25,7 +25,7 @@ import {
 } from './core'
 import { sessionUser, tokenFromCookies } from '../session'
 
-// NOTE: The `/api/images` route (D5). Bytes never go through the RPC. The
+// NOTE: The `/api/images` route. Bytes never go through the RPC. The
 // session cookie authenticates and `authorize` decides, as in the RPC: the
 // answer for a report the caller may not read, an image it may not see and a
 // report or image that does not exist is the same `not_found`. Images that

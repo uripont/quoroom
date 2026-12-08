@@ -14,7 +14,7 @@ import { authenticate } from './signin'
 import { setCookie } from './cookies'
 import { QuoroomClock, fromRepository, randomToken, store } from './core'
 
-// NOTE: The public group (D13): no session. Sign-in is throttled before the
+// NOTE: The public group: no session. Sign-in is throttled before the
 // password is hashed. An unknown email, a wrong password and an account
 // without a password all answer `InvalidCredentials` and cost the same
 // hashing. Links answer `LinkInvalid` whether unknown, used or expired. A

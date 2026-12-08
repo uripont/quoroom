@@ -592,7 +592,7 @@ describe('regression: the closing revision is checked when it is published', () 
   })
 })
 
-describe('removing a reviewer (D6)', () => {
+describe('removing a reviewer', () => {
   test('a reviewer with a standing decision cannot be removed; one who only commented can', async () => {
     const w = await make(intake)
     const { reportId } = await w.published()

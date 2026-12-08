@@ -60,7 +60,7 @@ export const summaryOfRecord = (
 })
 
 // NOTE: a hash over a draft's per-section redacted hashes, so one value tells
-// the author what they are confirming (D14).
+// the author what they are confirming.
 export const hashOfSections = (
   sections: ReadonlyArray<{ version: number | string }>,
 ): Promise<string> => sha256Hex(sections.map(s => String(s.version)).join(','))

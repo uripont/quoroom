@@ -9,7 +9,7 @@ import {
   TemplateId,
 } from './template'
 
-// NOTE: The content of a report for one template version (D23, section 5).
+// NOTE: The content of a report for one template version.
 //
 // - It is sparse: a section, item or entry with no content is simply absent.
 // - Values are keyed by the template's item IDs. Item IDs are unique in a
@@ -21,7 +21,7 @@ import {
 // - Whether a section is empty, in progress or complete is derived from the
 //   content (content-status.ts), not stored. What is stored is the author's
 //   *not applicable* mark with its reason, which keeps whatever the section
-//   held, as the ended branches of D23 do. Renderers must skip the content of a
+//   held, as the ended branches do. Renderers must skip the content of a
 //   section that is not applicable or ended.
 // - The conclusion section, if the template has one, is in `sections` like any
 //   other top-level section. Who may write it, and when, is a permission rule.

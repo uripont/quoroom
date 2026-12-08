@@ -15,7 +15,7 @@ import {
 const scriptsOf = (text: string) =>
   splitByScript(text).map(p => [p.script, p.text])
 
-describe('runs by script (D16)', () => {
+describe('runs by script', () => {
   test('Latin text, spaces and punctuation are one run', () => {
     expect(scriptsOf('Hello, world 42.')).toEqual([
       ['latin', 'Hello, world 42.'],

@@ -11,7 +11,7 @@ import {
   renderPdf,
 } from './definition'
 
-// NOTE: The browser adapter (D4): the same pure definition as Node's,
+// NOTE: The browser adapter: the same pure definition as Node's,
 // rendered with pdfmake's browser build. The font files are not bundled here:
 // the caller hands over `fontSource`, which returns the base64 text of a file
 // by its name (the web app fetches the `.woff` files from its own assets when

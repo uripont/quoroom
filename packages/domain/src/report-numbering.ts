@@ -1,4 +1,4 @@
-// NOTE: Names of the versions of a report (D10). Draft 0 is the empty
+// NOTE: Names of the versions of a report. Draft 0 is the empty
 // template and exists from the start; shared drafts are Draft 1, 2 and so on;
 // every publication to a committee is Revision 1, 2 and so on, a closing
 // revision included. Working copies have no number. The numbers come from
@@ -20,7 +20,7 @@ export const revisionTitle = (number: number, closing: boolean): string =>
 export const versionLabel = (ref: VersionRef): string =>
   ref.kind === 'draft' ? draftLabel(ref.number) : revisionLabel(ref.number)
 
-// NOTE: The part of a PDF file name that names the version (D10), for example
+// NOTE: The part of a PDF file name that names the version, for example
 // `Revision-2` or `Draft-5`.
 export const versionSlug = (ref: VersionRef): string =>
   versionLabel(ref).replace(' ', '-')

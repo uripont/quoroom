@@ -354,7 +354,7 @@ const main = async (): Promise<void> => {
       await shot(rae, 'rae-1-account')
     })
 
-    await step('an author sets the approval notice (D19)', async () => {
+    await step('an author sets the approval notice', async () => {
       await ben.getByRole('link', { name: /, my account$/ }).click()
       await ben.getByRole('heading', { name: 'Your account' }).waitFor()
       await ben.getByLabel('Tell me about each single approval of my reports').check()

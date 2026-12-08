@@ -7,7 +7,7 @@ import { type ImageContext, imageReadQuery } from './spec'
 // NOTE: Reading an image back. The route answers one chunk at a
 // time as base64 text; the browser decodes it, joins the chunks and makes an
 // object URL for an `<img>`. The request carries the session cookie, so the
-// route authorizes it like the RPC (D5): the image must be referenced by the
+// route authorizes it like the RPC: the image must be referenced by the
 // version named in the query (`context`): the working copy on the drafting
 // screen, the draft number in the read-only draft view, the revision number
 // for a revision.

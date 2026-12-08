@@ -21,7 +21,7 @@ import {
   store,
 } from './core'
 
-// NOTE: The one place a password is checked for a sign-in (D13). The attempt
+// NOTE: The one place a password is checked for a sign-in. The attempt
 // is throttled before any hashing. An unknown email, a wrong password, an account without a password
 // and a deactivated account all fail the same way and cost the same hashing.
 // The outcome is recorded either way.
@@ -43,7 +43,7 @@ export const authenticate = (
     const clock = yield* QuoroomClock
     const now = yield* clock.now
     const address = normaliseEmail(email)
-    // NOTE: the address is only read from where it can be trusted (D20);
+    // NOTE: the address is only read from where it can be trusted;
     // a deployment without one has a single shared bucket.
     const network = yield* Effect.serviceOption(QuoroomNetwork)
     const ip = clientAddress(

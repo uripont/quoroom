@@ -21,7 +21,7 @@ import {
   canonicalRichText,
 } from './richtext'
 
-// NOTE: Redaction (D14). Pure functions: no clock, no I/O. The API
+// NOTE: Redaction. Pure functions: no clock, no I/O. The API
 // calls them only for roles whose view is `redacted`; a `full` role reads the
 // original, so the `full` code path must never reach this file.
 //
@@ -422,7 +422,7 @@ export const containsAlias = (
 // inside a name would show a fragment of it. The range is first widened to
 // every name it touches (`matches` of the matcher) and to whole words, and
 // only then are the names in it replaced by their labels, so the result is a
-// part of the redacted text and never a cut piece of an alias (D14). `from`
+// part of the redacted text and never a cut piece of an alias. `from`
 // and `to` are offsets of `text`, as in `richtext-offsets.ts`.
 export const redactedQuote = (
   people: ReadonlyArray<Person>,

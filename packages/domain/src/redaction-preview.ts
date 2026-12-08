@@ -9,7 +9,7 @@ import type { Template } from './template'
 
 // NOTE: What the server stores when a section is shared and what the author's
 // browser shows as the preview are the same function of the same inputs, so
-// the preview is exactly the text that is shared (D14). The server computes
+// the preview is exactly the text that is shared. The server computes
 // it in `ShareSection`; the browser computes it from the working copy and
 // compares the hash of the result with the one the server returns before the
 // author's confirmation is sent.
@@ -68,7 +68,7 @@ export const highlightedTexts = (
 
 // NOTE: The case file as a redacted reader sees it: the title and the
 // reference, redacted with the people list. The confirmation of a share covers
-// the canonical JSON of this (D14), so a title changed after the preview is not
+// the canonical JSON of this, so a title changed after the preview is not
 // the share the author saw. The server and the browser both make it here.
 export const redactedCaseOf = (
   people: ReadonlyArray<Person>,

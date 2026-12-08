@@ -37,10 +37,9 @@ import { LoadState } from './unit'
 
 // NOTE: Publishing and rounds, at `/r/:id/publish`. The author
 // publishes the latest shared draft as the next revision with a deadline and,
-// for every reviewing role, a committee or a list of people (D23). The screen
+// for every reviewing role, a committee or a list of people. The screen
 // also shows the open round with its deadline and countdown, the revisions and
-// whether each is still open or was superseded (D11). Reviewers are told in
-// Quoroom (D17).
+// whether each is still open or was superseded. Reviewers are told in Quoroom.
 
 const CLOCK_TICK_SECONDS = 30
 

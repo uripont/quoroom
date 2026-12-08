@@ -13,7 +13,7 @@ import {
 } from './testkit'
 
 // NOTE: One table over every procedure that writes the content of a working
-// copy, in every report state (D18): drafting continues in every state but
+// copy, in every report state: drafting continues in every state but
 // `archived`; while `concluding` only the conclusion can be written; the
 // conclusion can be written in no other state. The rule is `checkSave`, and
 // each writer applies it to the sections it touches.

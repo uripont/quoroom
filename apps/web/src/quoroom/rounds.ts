@@ -5,10 +5,10 @@ import { type RevisionHeader } from '@quoroom/domain'
 
 import { countdownText, deadlineText } from './zoned'
 
-// NOTE: How the report and the publishing screens show review rounds (D11,
-// D18): each revision with its status, the deadline in its own time zone and,
-// for the open round, a countdown. Pure: the time now is a parameter, read by
-// the screen's clock Command.
+// NOTE: How the report and the publishing screens show review rounds: each
+// revision with its status, the deadline in its own time zone and, for the
+// open round, a countdown. Pure: the time now is a parameter, read by the
+// screen's clock Command.
 
 export const statusText = (revision: {
   number: number

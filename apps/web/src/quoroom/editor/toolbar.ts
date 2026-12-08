@@ -236,7 +236,7 @@ export const isAllowedLinkUrl = (url: string): boolean =>
   url.length <= MAX_LINK_LENGTH && ALLOWED_LINK.test(url)
 
 // NOTE: What the author typed into the link box, made into an address the
-// schema accepts. Only http, https, mailto and tel are ever stored (D3). A
+// schema accepts. Only http, https, mailto and tel are ever stored. A
 // bare address with an at sign becomes mailto, a bare domain becomes https,
 // anything else (javascript:, data:, text with spaces) is refused.
 export const normaliseLinkUrl = (input: string): Option.Option<string> => {

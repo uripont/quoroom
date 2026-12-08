@@ -236,7 +236,7 @@ describe('branching, generated templates', () => {
     ({ template }) => endAnswersOf(template).length > 0,
   )
 
-  test('every end answer marks exactly the sections D23 says, and restores them', () => {
+  test('every end answer marks exactly the sections its branch names, and restores them', () => {
     fc.assert(
       fc.property(cases, fc.nat(5), ({ template, content }, pick) => {
         const base = withoutEndAnswers(

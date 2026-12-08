@@ -9,7 +9,7 @@ import {
 } from '@quoroom/domain'
 
 // NOTE: What crosses between the editor and the Model is a string of canonical
-// JSON of the strict schema. Nothing else is ever stored (D3): the editor's own
+// JSON of the strict schema. Nothing else is ever stored: the editor's own
 // output is decoded by `decodeRichText`, which refuses an unknown node, mark or
 // attribute, and then made canonical, so the string is the same for the same
 // document whatever the editor did to produce it.

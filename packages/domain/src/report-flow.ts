@@ -14,7 +14,7 @@ import type { ReportContent, SectionContent } from './content'
 import { type RichTextDoc, canonicalRichText } from './richtext'
 import { type Template, templateNodes } from './template'
 
-// NOTE: The lifecycle of a report, D18 as code. Pure: time arrives as the
+// NOTE: The lifecycle of a report, as code. Pure: time arrives as the
 // `now` of the context (milliseconds since the epoch) and every deadline is a
 // number carried in the data. The domain never reads a clock.
 //
@@ -116,8 +116,8 @@ export const EVENT_KINDS: ReadonlyArray<EventKind> = [
 ]
 
 // NOTE: The events each state accepts. Everything else is refused with
-// `not_allowed_in_state`. Drafting continues in every state but archived
-// (D18), so sharing a draft is accepted everywhere except there.
+// `not_allowed_in_state`. Drafting continues in every state but archived.
+// Sharing a draft is accepted everywhere except there.
 export const ALLOWED_EVENTS: Readonly<
   Record<ReportState, ReadonlyArray<EventKind>>
 > = {
@@ -149,7 +149,7 @@ export type Transition = Readonly<{
 }>
 
 // NOTE: Every change of state, with its cause. `in_review` to `in_review` is
-// a new revision replacing the open round (D11), and the two `concluding`
+// a new revision replacing the open round, and the two `concluding`
 // rows are closing revisions and a closing round decided by its deadline.
 export const TRANSITIONS: ReadonlyArray<Transition> = [
   { from: 'drafting', to: 'in_review', on: 'publish_revision' },
@@ -177,7 +177,7 @@ export type FlowErrorCode =
   | 'not_latest'
   | 'unpublishable'
   | 'removal_makes_rule_unmeetable'
-  // NOTE: D6: a reviewer with a standing decision (approve or request
+  // NOTE: A reviewer with a standing decision (approve or request
   // changes) on the open round cannot be removed; silent ones can.
   | 'reviewer_has_decision'
 
@@ -221,7 +221,7 @@ const replaceLatest = (flow: ReportFlow, round: Round): ReportFlow => ({
 })
 
 // NOTE: Decides the open round if its rule is met or its deadline has passed,
-// whichever is the case, and moves the report as D18 says. A report with no
+// whichever is the case, and moves the report by the table. A report with no
 // open round is returned unchanged.
 export const settle = (context: FlowContext, flow: ReportFlow): ReportFlow => {
   const round = openRound(flow)
@@ -617,7 +617,7 @@ const sectionForm = (content: ReportContent, id: string): string => {
   )
 }
 
-// NOTE: The rule on sharing a draft while the report is `concluding` (D18):
+// NOTE: The rule on sharing a draft while the report is `concluding`:
 // only the conclusion may differ from the revision being closed, so an edit
 // made earlier in another section cannot ride into the closing revision. The
 // API calls it with the content of the draft being shared and the content of
@@ -672,7 +672,7 @@ const hasSubstance = (value: unknown): boolean => {
   return Object.values(node).some(hasSubstance)
 }
 
-// NOTE: The rule on publishing a closing revision (D18): the conclusion
+// NOTE: The rule on publishing a closing revision: the conclusion
 // section must hold something. Sharing a draft of it that is still empty is
 // allowed; publishing one is not. In any other state it accepts.
 export const checkClosingConclusion = (

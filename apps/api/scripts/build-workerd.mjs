@@ -6,7 +6,7 @@
 //   node scripts/build-workerd.mjs [--mode demo|pilot]
 //
 // demo (default): also the demo accounts from `pnpm users:add`.
-// pilot: the built-in templates and the first administrator only (D21).
+// pilot: the built-in templates and the first administrator only.
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 

@@ -120,7 +120,7 @@ describe('constantTimeEqual', () => {
   })
 })
 
-describe('the timings of the stack (D12)', () => {
+describe('the timings of the stack', () => {
   test('is parsed once per isolate: the same settings give the same object, and a complaint is logged once', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     try {

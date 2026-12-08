@@ -1,9 +1,9 @@
-// NOTE: Splitting text into runs by script (D16). The bundled fonts are
+// NOTE: Splitting text into runs by script. The bundled fonts are
 // `.woff` subsets per script (fontkit cannot read `.woff2`), and pdfmake has no
 // per-glyph fallback, so each run is given the font file of its own subset.
 // Spaces, digits and punctuation belong to the Latin subset. A character that
 // no subset covers (Arabic, Amharic, Chinese, rare symbols) is never handed to
-// a font: a run of them is replaced by one short marker (D16). Common symbols
+// a font: a run of them is replaced by one short marker. Common symbols
 // that the subsets lack (comparisons, arrows, ticks) are written with
 // characters they have.
 

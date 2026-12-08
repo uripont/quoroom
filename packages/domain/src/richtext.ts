@@ -1,6 +1,6 @@
 import { Result, Schema, SchemaIssue } from 'effect'
 
-// NOTE: The rich text of a report (D3) is our own strict subset of the Tiptap
+// NOTE: The rich text of a report is our own strict subset of the Tiptap
 // JSON document. This file does not import Tiptap. Anything outside the subset,
 // an unknown node, an unknown mark or an unknown attribute, is refused by
 // `decodeRichText`. The editor wrapper must configure Tiptap to
@@ -8,7 +8,7 @@ import { Result, Schema, SchemaIssue } from 'effect'
 //
 // Conventions:
 // - Images are `figure` nodes: a block with an image reference, an `alt` text,
-//   a `safeToShare` flag (D14) and the caption as inline content.
+//   a `safeToShare` flag and the caption as inline content.
 // - The schema tolerates what Tiptap emits by default (empty text nodes,
 //   `null` and default attributes, `target` and `rel` on links) so that stored
 //   documents decode. `canonicalRichText` removes those variations.
@@ -18,7 +18,7 @@ export const MAX_COLSPAN = 50
 export const MAX_COLWIDTH = 2000
 // NOTE: Link attributes other than `href` and `title` are Tiptap's defaults
 // and nothing more: fixed values only, so a free string can never carry a name
-// past redaction (D14). `canonicalRichText` drops all three.
+// past redaction. `canonicalRichText` drops all three.
 export const LINK_TARGETS = ['_blank', '_self'] as const
 export const LINK_RELS = [
   'noopener noreferrer nofollow',

@@ -236,7 +236,7 @@ describe.each(SCENARIOS)('$name', scenario => {
 
     const requests = await w.call('dan', c => c.ListNotifications({ limit: 10 }))
     expect(requests.items.map(item => item.kind)).toContain('review_request')
-    // NOTE: no row carries the case (D17).
+    // NOTE: no row carries the case.
     expect(JSON.stringify(requests)).not.toMatch(/REF-|caseReference/)
     expect(requests.next).toBeUndefined()
 

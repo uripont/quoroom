@@ -18,7 +18,7 @@ export const imageElement = CustomElement.define({
   events: {},
 })
 
-// NOTE: The version an image is read through (D5). The server authorizes the
+// NOTE: The version an image is read through. The server authorizes the
 // read through the named version and serves the image only if that version
 // references it: the author's working copy on the drafting screen, a shared
 // draft in the read-only draft view, a revision in a reviewer's view. The

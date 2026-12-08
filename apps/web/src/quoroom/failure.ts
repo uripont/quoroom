@@ -62,7 +62,7 @@ const conflictText = (reason: string): string =>
     ),
   )
 
-// NOTE: Fixed words for the refusals of the report's state machine (D18),
+// NOTE: Fixed words for the refusals of the report's state machine,
 // never anything the person typed.
 const stateText = (code: string): string =>
   Match.value(code).pipe(

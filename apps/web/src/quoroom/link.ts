@@ -18,7 +18,7 @@ import {
   submitButton,
 } from './ui'
 
-// NOTE: Activation and reset by link (D13). The token is in the URL fragment,
+// NOTE: Activation and reset by link. The token is in the URL fragment,
 // read once by the parent and sent only in a POST body. It is held as
 // `Redacted`, and the passwords too. A link that is used, expired or unknown
 // all read the same.

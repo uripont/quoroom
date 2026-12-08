@@ -98,7 +98,7 @@ export const SavedTemplateDraft = Schema.Struct({
 
 export const PublishedTemplateVersion = Schema.Struct({
   record: TemplateVersionRecord,
-  // NOTE: Differences from the previous published version (D23), also kept in
+  // NOTE: Differences from the previous published version, also kept in
   // the audit event.
   changes: Schema.Array(TemplateChange).check(Schema.isMaxLength(500)),
 })

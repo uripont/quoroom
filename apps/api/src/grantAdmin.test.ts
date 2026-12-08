@@ -22,7 +22,7 @@ import { makeNodeSqlite } from './testing/nodeSqlite'
 import { QuoroomConfig, makeTestClock, makeTestIds } from './quoroom/core'
 import { QUOROOM_PUBLIC_PATH, QUOROOM_RPC_PATH } from './quoroom/server'
 
-// NOTE: D21 through the real stack: the generated SQL is run on SQLite with
+// NOTE: grant-admin end to end: the generated SQL is run on SQLite with
 // every migration, as an import of D1 or of the workerd database would, and
 // then the link is used through the Worker's own routes. Invented people.
 
@@ -113,7 +113,7 @@ const issued = async (token: string, mode: 'activate' | 'reset', id = 'a1') => (
   }),
 })
 
-describe('pnpm grant-admin (D21)', () => {
+describe('pnpm grant-admin', () => {
   test('the Node-safe constants match the ones the Worker uses', async () => {
     expect(LINK_PATH).toBe(DOMAIN_LINK_PATH)
     expect(await sha256Hex('a token')).toBe(await hashToken('a token'))

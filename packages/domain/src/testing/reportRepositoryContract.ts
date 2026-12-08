@@ -545,7 +545,7 @@ export const reportRepositoryContract = (
         r.recordSignInAttempt('b@case-desk.test', '10.0.0.1', 40, false),
       )
       await run(r.recordSignInAttempt('a@case-desk.test', '10.0.0.1', 1, false))
-      // NOTE: D13: the successful sign-in at 30 clears the failures of that
+      // NOTE: A successful sign-in at 30 clears the failures of that
       // email before it; the address keeps counting.
       expect(
         await run(r.signInSummary('a@case-desk.test', '10.0.0.1', 5)),

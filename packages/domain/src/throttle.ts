@@ -1,6 +1,6 @@
 import type { SignInSummary } from './report-repository'
 
-// NOTE: Sign-in throttling (D13). Failures are counted in a sliding window,
+// NOTE: Sign-in throttling. Failures are counted in a sliding window,
 // per email and per IP address. From the threshold on, each further failure
 // doubles the wait, from one minute up to the window (15 minutes), counted
 // from the last failure. It is checked before the password is hashed, so a

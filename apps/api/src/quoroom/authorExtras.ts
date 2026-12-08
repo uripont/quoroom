@@ -363,7 +363,7 @@ export const authorExtraHandlers: Pick<
       // NOTE: `read_comments` is also a reviewer's action (their own list is
       // `ListReviewerComments`, in the view of their role). This answer holds
       // the original and the redacted text of every comment and reply, so it
-      // is for authors only (D14).
+      // is for authors only.
       yield* requireAuthor(loaded, user)
       return yield* listFor(db, loaded, user.id, 'revision', revision)
     }),

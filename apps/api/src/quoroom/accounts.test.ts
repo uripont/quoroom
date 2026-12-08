@@ -232,7 +232,7 @@ describe('sign-in', () => {
   })
 })
 
-describe('the address of a caller by runtime (D20)', () => {
+describe('the address of a caller by runtime', () => {
   test('clientAddress reads cf-connecting-ip only on Cloudflare', () => {
     const headers = { 'cf-connecting-ip': ' 198.51.100.1 ', 'x-real-ip': '192.0.2.5, 10.0.0.1' }
     expect(clientAddress({ kind: 'cloudflare' }, headers)).toBe('198.51.100.1')
@@ -274,7 +274,7 @@ describe('the address of a caller by runtime (D20)', () => {
   })
 })
 
-describe('the reviewer registry holds the unit\'s own entries (D13)', () => {
+describe('the reviewer registry holds the unit\'s own entries', () => {
   test('an author never changes, reads or reveals another account through the registry', async () => {
     const w = await world()
     const adam = w.browser()

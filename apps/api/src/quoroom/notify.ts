@@ -32,7 +32,7 @@ import {
   store,
 } from './core'
 
-// NOTE: The notification pass (D12, D17, D19).
+// NOTE: The notification pass.
 //
 // Rules decide what should be sent (`packages/domain`, pure); this module
 // decides when it was sent and records it, in bounded steps that fit one

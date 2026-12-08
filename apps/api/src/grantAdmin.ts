@@ -1,6 +1,6 @@
 import { LINK_TTL_MS, UNUSABLE_PASSWORD_HASH } from './links.ts'
 
-// NOTE: D21. The SQL `pnpm grant-admin` appends to the per-environment file
+// NOTE: The SQL `pnpm grant-admin` appends to the per-environment file
 // that the stack imports (`importFiles`, or embedded in the workerd build).
 // The whole file is applied again whenever it changes (or on every start of
 // workerd), so it must be safe to run any number of times. Each generated

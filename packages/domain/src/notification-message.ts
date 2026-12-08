@@ -2,10 +2,10 @@ import { type NotificationKind, MINUTE } from './notifications'
 
 // NOTE: What a notification says and how delivery is retried, as pure data
 // and functions. The in-app inbox and the web app read this one table, so
-// the words of D12 and D19 are written once.
+// the words of the reminders and the author notices are written once.
 //
-// Messages never name the case or the report and never carry report text
-// (D17): a kind, the deadline in its own time zone where there is one, and a
+// Messages never name the case or the report and never carry report text:
+// a kind, the deadline in its own time zone where there is one, and a
 // link into the app.
 
 // NOTE: Every kind that has a recipient. `deadline` belongs to nobody: it only

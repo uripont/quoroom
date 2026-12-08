@@ -2,7 +2,7 @@ import type { FontFamily } from '@quoroom/domain'
 
 import type { Script } from './scripts'
 
-// NOTE: The font files of a PDF (D16). They are the static `.woff` files of
+// NOTE: The font files of a PDF. They are the static `.woff` files of
 // the `@fontsource` packages: four faces per family and script (regular,
 // bold, italic, bold italic), named `<family>-<script>-<weight>-<style>.woff`.
 // A family that has no file for a script (Hanken Grotesk has no Greek or plain

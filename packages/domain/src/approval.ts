@@ -7,8 +7,8 @@ import {
   votingRolesOf,
 } from './template'
 
-// NOTE: Approval rules across roles (D6) and the choice of people for the
-// reviewing roles of a round (D23). Pure: everything arrives as arguments.
+// NOTE: Approval rules across roles and the choice of people for the
+// reviewing roles of a round. Pure: everything arrives as arguments.
 //
 // - Each voting role has its own rule: all voters, at least N, or a majority.
 // - A round meets its rule only when every voting role meets its own.
@@ -251,7 +251,7 @@ export const checkPublishable = (
     : Result.fail(problems)
 }
 
-// ---- Choosing people (D23) --------------------------------------------------
+// ---- Choosing people --------------------------------------------------
 
 export type PersonSource =
   | Readonly<{ kind: 'committee'; committeeId: string }>

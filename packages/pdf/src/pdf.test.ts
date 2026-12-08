@@ -365,7 +365,7 @@ describe('the theme', () => {
   })
 })
 
-describe('scripts (D16)', () => {
+describe('scripts', () => {
   const miniDescription = (text: string): DocumentDescription => ({
     info: { title: 'Scripts', subject: 'S', author: 'A' },
     version: {

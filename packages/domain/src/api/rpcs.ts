@@ -117,7 +117,7 @@ const Limit = Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 100 }))
 //
 // The Worker sets the session cookie after `SignIn` and `ConsumeLink`; the
 // response carries the account, never the token. The link token is only ever
-// in a POST body (D13).
+// in a POST body.
 
 export class QuoroomPublicRpcs extends RpcGroup.make(
   Rpc.make('SignIn', {
@@ -457,7 +457,7 @@ export class QuoroomRpcs extends RpcGroup.make(
       // NOTE: SHA-256 (hex) of `<redacted hashes>|<people hash>`: the staged
       // sections' redacted hashes joined by commas in section order, a bar and
       // the `peopleHash` of the share. It is the content and the people list
-      // the author saw in the redaction preview (D14): a people list changed
+      // the author saw in the redaction preview: a people list changed
       // since refuses the share. The server records the confirmation in the
       // same batch as the draft and, if asked, the publish; it is required to
       // publish to a `redacted` role, and refused when the staged content is

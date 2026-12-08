@@ -12,7 +12,7 @@ import {
 } from './definition'
 import { FONT_PACKAGES, familyOfFile } from './fonts'
 
-// NOTE: The Node adapter (D4): the same pure definition as the browser's,
+// NOTE: The Node adapter: the same pure definition as the browser's,
 // rendered with pdfmake's server build and the font files of the
 // `@fontsource` packages read from disk. Used by the tests and by the Node
 // runner (`runner.ts`); no network or file access is allowed to pdfmake itself.

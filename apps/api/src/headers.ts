@@ -1,5 +1,5 @@
 // NOTE: every response of the Worker, assets and API alike, carries
-// `Referrer-Policy: no-referrer` (D13), so a page that was opened from a link
+// `Referrer-Policy: no-referrer`, so a page that was opened from a link
 // never tells another site where the person came from. Response headers can be
 // immutable (assets), so the response is copied.
 const REFERRER_POLICY = 'no-referrer'

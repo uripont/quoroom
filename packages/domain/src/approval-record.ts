@@ -19,7 +19,7 @@ import type { ReportEvent } from './round-events'
 import type { Template } from './template'
 import type { Theme } from './theme'
 
-// NOTE: The approval record (D4): who decided what on which revision, and
+// NOTE: The approval record: who decided what on which revision, and
 // when. A separate PDF, never part of the content PDF, generated on request
 // for the drafting role (names are shown in full). It uses the same
 // renderer-neutral description as the content: a cover and a body with one
@@ -205,7 +205,7 @@ export const approvalRecordDescription = (
   }
 }
 
-// ---- File names (D10) ------------------------------------------------------------------
+// ---- File names ------------------------------------------------------------------
 
 export type FileNameInput = Readonly<{
   caseReference: string

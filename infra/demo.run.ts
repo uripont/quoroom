@@ -21,7 +21,7 @@ import {
 // infra/cloudflare.run.ts instead (docs/hosting.md).
 //
 //   iter1, iter2  frozen iterations, built from their git tags
-//   app           the latest Quoroom, the same code as any other deployment (D20)
+//   app           the latest Quoroom, the same code as any other deployment
 //
 // The stack and resource names ("TriageDesk", "Web", ...) date from the first
 // iteration and stay: renaming one replaces what it deployed.
@@ -70,7 +70,7 @@ export default Alchemy.Stack(
     // applies migrations, before its new code goes live. After them: the
     // built-in templates, the demo accounts from `pnpm users:add`, the first
     // administrator from `pnpm grant-admin --env demo`, and the synthetic
-    // triage cases, which name the demo account and only `iter2` shows (D20).
+    // triage cases, which name the demo account and only `iter2` shows.
     const database = yield* Cloudflare.D1.Database("Database", {
       migrations: MIGRATIONS,
       importFiles: [...importFiles("demo", { demoAccounts: true }), DEMO_CASES],
@@ -94,11 +94,10 @@ export default Alchemy.Stack(
       main: WORKER_ENTRY,
       assets: { runWorkerFirst: API_ROUTES },
       env: { DB: database },
-      // The notification pass (D12). Only `app` has a Cron Trigger: the
-      // frozen Workers have none and no TICK_SECRET, so no message is ever
-      // sent twice. Production timings (48 h and 4 h). Free plan: 5 Cron
-      // Triggers on the account; the demo, the pilot and one test environment
-      // use 3.
+      // The notification pass. Only `app` has a Cron Trigger: the frozen
+      // Workers have none and no TICK_SECRET, so no message is ever sent twice.
+      // Production timings (48 h and 4 h). Free plan: 5 Cron Triggers on the
+      // account; the demo, the pilot and one test environment use 3.
       crons: [NOTIFICATION_CRON],
       observability,
     });

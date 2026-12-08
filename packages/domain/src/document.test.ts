@@ -218,7 +218,7 @@ describe('contents', () => {
   })
 })
 
-describe('cover (D23)', () => {
+describe('cover', () => {
   const content: ReportContent = {
     schemaVersion: CONTENT_SCHEMA_VERSION,
     templateId: INVESTIGATION_TEMPLATE.id,
@@ -681,7 +681,7 @@ describe('content blocks', () => {
   })
 })
 
-describe('redacted content (D14)', () => {
+describe('redacted content', () => {
   const figure = (imageId: string, safeToShare: boolean) => ({
     type: 'figure' as const,
     attrs: { imageId, alt: 'Alt', safeToShare },
@@ -863,7 +863,7 @@ describe('redacted content (D14)', () => {
   })
 })
 
-describe('file names (D10)', () => {
+describe('file names', () => {
   const base = {
     caseReference: 'IL-2026-0042',
     templateShortName: 'intake',
@@ -927,7 +927,7 @@ describe('file names (D10)', () => {
   })
 })
 
-describe('the approval record (D4)', () => {
+describe('the approval record', () => {
   const COMMITTEE = [
     { accountId: 'r1', roleId: 'committee' },
     { accountId: 'r2', roleId: 'committee' },

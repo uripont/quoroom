@@ -35,7 +35,7 @@ import {
 import { richTextView } from './richTextView'
 
 // NOTE: One field for each kind of item the drafting screen edits without the
-// rich-text editor (D23). A field is a function of the item, its value and the
+// rich-text editor. A field is a function of the item, its value and the
 // case file; it reports a change as `onChange(item ID, Some(value))`, or `None`
 // when the author emptied it, so content stays sparse. The instruction of an
 // item is guidance, shown beside the field and never put into a value.
