@@ -1,4 +1,4 @@
-import { Clock, Effect, Option } from 'effect'
+import { Effect, Option } from 'effect'
 
 import {
   Repository,
@@ -7,6 +7,7 @@ import {
 } from '@quoroom/domain'
 
 import { sha256Hex } from './quoroom/content'
+import { QuoroomClock } from './quoroom/core'
 
 // NOTE: the session format is shared with the frozen iteration 2 on the demo
 // database: the cookie name, the token (32 random bytes in hex) and its stored
@@ -18,12 +19,19 @@ export const SESSION_DAYS = 14
 // database cannot be used to sign in.
 export const hashToken = sha256Hex
 
+// NOTE: the expiry is read from the `QuoroomClock` that sessions are created
+// with, not the wall clock, so the session and its expiry share one clock.
 export const sessionUser = (
   token: string,
-): Effect.Effect<Option.Option<User>, RepositoryError, Repository> =>
+): Effect.Effect<
+  Option.Option<User>,
+  RepositoryError,
+  Repository | QuoroomClock
+> =>
   Effect.gen(function* () {
     const repository = yield* Repository
-    const now = yield* Clock.currentTimeMillis
+    const clock = yield* QuoroomClock
+    const now = yield* clock.now
     const tokenHash = yield* Effect.promise(() => hashToken(token))
     return yield* repository.findSessionUser(tokenHash, now)
   })

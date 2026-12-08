@@ -7,6 +7,7 @@ import {
   Unauthorised,
 } from '@quoroom/domain'
 
+import { QuoroomClock } from './quoroom/core'
 import { sessionUser, tokenFromCookies } from './session'
 
 // NOTE: every signed-in procedure reads the session cookie the browser sends
@@ -15,12 +16,14 @@ export const AuthenticationLive = Layer.effect(
   Authentication,
   Effect.gen(function* () {
     const repository = yield* Repository
+    const clock = yield* QuoroomClock
     return Authentication.of((effect, { headers }) =>
       Option.match(tokenFromCookies(headers['cookie'] ?? null), {
         onNone: () => Effect.fail(new Unauthorised()),
         onSome: token =>
           sessionUser(token).pipe(
             Effect.provideService(Repository, repository),
+            Effect.provideService(QuoroomClock, clock),
             Effect.mapError(() => new Unauthorised()),
             Effect.flatMap(maybeUser =>
               Option.match(maybeUser, {
