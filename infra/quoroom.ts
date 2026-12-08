@@ -9,7 +9,9 @@ import { join } from "node:path";
 // ways to host Quoroom cannot drift apart.
 //
 // Plain data and paths only: no import of the app's code, which uses another
-// Effect version (docs/decisions.md, "Two Effect versions on purpose").
+// Effect version. Foldkit pins effect 4.0.0 and Alchemy needs 4.0.5 or later, so
+// the two cannot share one copy. The app is bundled from apps/api, so its bundle
+// resolves 4.0.0 and never meets this root copy.
 
 export const root = join(import.meta.dirname, "..");
 

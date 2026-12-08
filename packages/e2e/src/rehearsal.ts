@@ -1,4 +1,4 @@
-// The pilot script (docs/operating.md, section 3, steps 1 to 11) as a
+// The rehearsal (docs/operating.md, section 3) as a
 // real user runs it: through the web UI in Chromium (the tick below aside), with
 // seven invented people, most of the reviewers at phone width. Run it against a fresh target whose
 // first administrator was granted with `pnpm grant-admin` (docs/operating.md):

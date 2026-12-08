@@ -29,11 +29,10 @@ Templates, roles and their permissions, units and the look (logo, colours, fonts
 
 ## Read more
 
-1. [Hosting](docs/hosting.md): Cloudflare, OpenOrange (AWS, Google Cloud, Azure or your own Rivet Engine) or your own server, with the first account, secrets and alerts.
-2. [Operating](docs/operating.md): running a deployment with real reports, from the first account to backups and failures, and the pilot script.
-3. [Architecture](docs/architecture.md): who Quoroom is for, the stack, how the code is laid out, and how versions share one database.
-4. [Templates](docs/templates.md): building a template, and the two built-in ones.
-5. [API](docs/api.md): the API contract, procedure by procedure, and the image route.
+1. [Architecture](docs/architecture.md): how Quoroom is built, with a diagram, the API, and how versions share one database.
+2. [Hosting](docs/hosting.md): Cloudflare, OpenOrange or your own server, and the first account.
+3. [Operating](docs/operating.md): running a deployment, from the first account to backups and failures.
+4. [Templates](docs/templates.md): building a report template.
 
 ## Getting started
 

@@ -14,10 +14,9 @@ import {
   textItem,
 } from './template-builders'
 
-// NOTE: The two templates of the ethics unit, as data, from the inventory in
-// docs/templates.md. The wording is ours. Built-in versions are imported into
-// every environment only if absent, so a published version never changes:
-// a change is a new `version`.
+// NOTE: The two templates of the ethics unit, as data. The wording is ours.
+// Built-in versions are imported into every environment only if absent, so a
+// published version never changes: a change is a new `version`.
 
 const AUTHORS = draftingRole('authors', 'Authors', [
   'edit',

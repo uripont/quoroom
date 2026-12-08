@@ -68,7 +68,8 @@ import { LoadState } from './unit'
 // parent applies the saved theme (OutMessage), and the next PDF reads it
 // with `GetTheme`. The logo is an image owned by the theme; it is prepared
 // in the browser and sent in chunks like a report's pictures, and
-// it is readable by signed-in accounts only (decisions.md).
+// it is readable by signed-in accounts only (the image route checks the session;
+// `/api/config` carries just a reference to it).
 
 // MODEL
 

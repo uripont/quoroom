@@ -42,7 +42,8 @@ const TEST_STAGE = /^test_[a-z0-9]+$/;
 // logs (they record the request URL and headers), and no tracing. The code
 // writes no request bodies to the log. Workers Issues stays on for the error
 // alert in alerts.run.ts. A test stage can turn invocation logs on, for the
-// CPU measurements (docs/decisions.md, "Logs and CPU").
+// CPU measurements: invocation logs record each request's CPU time, and also its
+// URL and headers, so they stay off outside test stages.
 const observabilityFor = (invocationLogs: boolean) => ({
   enabled: true,
   logs: { enabled: true, invocationLogs, persist: true },
