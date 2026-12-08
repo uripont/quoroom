@@ -11,8 +11,8 @@ import {
   type SectionContent,
 } from '@quoroom/domain'
 
-import { detailOf } from '../../report.fixtures'
-import { recordOf } from '../../templates.fixtures'
+import { detailOf } from '../../tests/report.fixtures'
+import { recordOf } from '../../tests/templates.fixtures'
 import {
   type AuthorClient,
   type Basics,
